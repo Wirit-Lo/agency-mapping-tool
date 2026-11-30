@@ -29,5 +29,9 @@
   "52043": {
     "ExtraSchemeIdStrings": ["010753700001700"],
     "MenuScanAnyPrefix": true
+  },
+  "52054": {
+    "ExtraSchemeIdStrings": ["099400003633702"],
+    "MenuScanAnyPrefix": true
   }
 }
