@@ -14,7 +14,7 @@ from app.models.raw import (
     FieldDataRawData,
     PostingDataRaw,
 )
-from app.pipeline.rules import PCC_SERVICES
+from app.pipeline.rules import AMOUNT_MIN_ZERO_SERVICES, PCC_SERVICES
 
 # ---------------------------------------------------------------------------
 # File wrapping
@@ -244,7 +244,7 @@ def serialize_field_data(d: AgencyRawData, f: FieldDataRawData) -> str:
 
     min_max_value = ""
     if f.AttributeName == "Amount":
-        if f.MinValue > 0 or d.SchemeName in ("50593", "96005", "96006"):
+        if f.MinValue > 0 or d.SchemeName in AMOUNT_MIN_ZERO_SERVICES:
             min_max_value = f"<MinValue:{f.MinValue}>"
             if f.MaxValue > 0:
                 min_max_value += f"<MaxValue:{f.MaxValue}>"

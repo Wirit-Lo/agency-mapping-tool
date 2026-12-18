@@ -43,6 +43,10 @@ WITHDRAWAL_SERVICES = {93004, 93005, 93007, 96004}
 # Services that keep Min/Max Amount even when hidden
 HIDDEN_FIELD_SERVICES_WITH_MINMAX_AMOUNTS = {52093, 50948, 52059}
 
+# Services whose Amount accepts a minimum of 0, e.g. 52043 (ttb car loan),
+# whose bills carry an amount of 0 and leave the counter to key it in.
+AMOUNT_MIN_ZERO_SERVICES = {"50593", "96005", "96006", "52043"}
+
 # Services with hidden REFNO3/AcctNo
 SERVICES_WITH_HIDDEN_REFNO3 = {
     50855, 52093, 90006, 90008, 90023, 90028, 90030, 90032, 90035, 90037, 90039,

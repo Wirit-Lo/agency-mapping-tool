@@ -351,7 +351,7 @@ def get_txntype_tag_minmax_from_fee(agency_data, master):
                     max_value = max_value if (mx <= 0 or mx > 50000) else mx * 100
             field.MinValue = min_value
             field.MaxValue = max_value
-            if agency.SchemeName in ("50593", "96005", "96006"):
+            if agency.SchemeName in rules.AMOUNT_MIN_ZERO_SERVICES:
                 field.MinValue = 0
 
 
