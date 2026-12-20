@@ -61,7 +61,7 @@ LOOKUP_FIELDS_TO_HIDE_IN_SUMMARY_SCREEN = [
 ]
 
 # Lookup Fields set as Mandatory
-FIELDS_TO_SET_AS_MANDATORY = ["50492_REFNO16"]
+FIELDS_TO_SET_AS_MANDATORY = ["50492_REFNO16", "52054_REFNO6_Lookup"]
 
 
 class TransactionTypes:
