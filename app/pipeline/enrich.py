@@ -346,12 +346,18 @@ def get_txntype_tag_minmax_from_fee(agency_data, master):
                 if am.MinAmount.isdigit():
                     mn = int(am.MinAmount)
                     min_value = min_value if mn < 1 else mn * 100
-                if am.MaxAmount.lstrip("-").isdigit():
+                if agency.SchemeName in rules.AMOUNT_MAX_UNCAPPED_SERVICES:
+                    # Google Sheets returns formatted text such as "200,000.00",
+                    # so strip the commas and parse it as a decimal number.
+                    try:
+                        mx_baht = float(am.MaxAmount.replace(",", ""))
+                    except ValueError:
+                        mx_baht = 0
+                    if mx_baht > 0:
+                        max_value = int(round(mx_baht * 100))
+                elif am.MaxAmount.lstrip("-").isdigit():
                     mx = int(am.MaxAmount)
-                    if agency.SchemeName in rules.AMOUNT_MAX_UNCAPPED_SERVICES and mx > 0:
-                        max_value = mx * 100
-                    else:
-                        max_value = max_value if (mx <= 0 or mx > 50000) else mx * 100
+                    max_value = max_value if (mx <= 0 or mx > 50000) else mx * 100
             field.MinValue = min_value
             field.MaxValue = max_value
             if agency.SchemeName in rules.AMOUNT_MIN_ZERO_SERVICES:
