@@ -184,6 +184,10 @@ def _set_mandatory_and_hide_lookups(agency_data) -> None:
         field = next((f for f in all_fields if f.ObjectId.lower() == object_id.lower()), None)
         if field is not None:
             field.Mandatory = 1
+    for object_id, min_length in rules.FIELD_MIN_LENGTH_OVERRIDES.items():
+        field = next((f for f in all_fields if f.ObjectId.lower() == object_id.lower()), None)
+        if field is not None:
+            field.MinLength = min_length
     for object_id in rules.LOOKUP_FIELDS_TO_HIDE_IN_SUMMARY_SCREEN:
         field = next((f for f in all_fields if f.ObjectId.lower() == object_id.lower()), None)
         if field is not None:

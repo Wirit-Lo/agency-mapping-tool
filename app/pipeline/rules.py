@@ -29,7 +29,7 @@ AVAILABILITY_SET_486 = {
 }
 
 # Allow Change even with Barcode Parsing rule
-ALLOW_CHANGE_REFNO3 = {30079, 50948, 51106, 51107, 52059}
+ALLOW_CHANGE_REFNO3 = {30079, 50948, 51106, 51107, 52059, 50233}
 
 # PCC Service Ids with REFNO2
 PCC_SERVICES = {
@@ -66,6 +66,11 @@ LOOKUP_FIELDS_TO_HIDE_IN_SUMMARY_SCREEN = [
 
 # Lookup Fields set as Mandatory
 FIELDS_TO_SET_AS_MANDATORY = ["50492_REFNO16", "52054_REFNO6_Lookup"]
+
+# Field MinLength overrides, applied after the barcode pass (which sets
+# MinLength to the barcode segment length). 50233_REFNO8: the Thai Life member
+# card has Ref2 = 9999 (4 digits), keyed in by hand at the counter.
+FIELD_MIN_LENGTH_OVERRIDES = {"50233_REFNO8": 4}
 
 
 class TransactionTypes:
