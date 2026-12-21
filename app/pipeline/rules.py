@@ -45,6 +45,10 @@ HIDDEN_FIELD_SERVICES_WITH_MINMAX_AMOUNTS = {52093, 50948, 52059}
 
 # Services whose Amount accepts a minimum of 0, e.g. 52043 (ttb car loan),
 # whose bills carry an amount of 0 and leave the counter to key it in.
+# Services whose Amount MaxValue comes straight from the Excel MaxAmount,
+# without the usual 50,000-baht cap, e.g. 52025 (rental invoices above 50,000).
+AMOUNT_MAX_UNCAPPED_SERVICES = {"52025"}
+
 AMOUNT_MIN_ZERO_SERVICES = {"50593", "96005", "96006", "52043"}
 
 # Services with hidden REFNO3/AcctNo
