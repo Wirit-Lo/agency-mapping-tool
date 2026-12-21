@@ -19,6 +19,7 @@ _ALLOWED_FIELDS = {
     "EmitActualCopy",
     "ExtraSchemeIdStrings",
     "MenuScanAnyPrefix",
+    "ExtraBarcodes",
 }
 
 

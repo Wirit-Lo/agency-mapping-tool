@@ -84,3 +84,42 @@ def test_menu_scan_any_prefix_emits_secondary_menu_and_hidden_prefix_copies(tmp_
         assert "<SchemeName:52043>" in line and "<AccountCode:52043>" in line
         assert "<AllowInvokeList:0>" in line
         assert f"<PrimaryBarcode:Barcode_52043><SchemeIdStart:2><SchemeIdString:{prefix}>" in line
+
+
+def test_extra_barcodes_emit_hidden_scheme_with_own_parsing(tmp_path):
+    from types import SimpleNamespace
+    from app.serialize.webobjects import extra_barcode_objects
+
+    agency = AgencyRawData(
+        ObjectId="50961", SchemeName="50961", AccountCode="50961",
+        AllowInvokeList=1, PrimaryBarcode="Barcode_50961",
+        SchemeIdStart=2, SchemeIdString="099400016485800",
+    )
+    path = tmp_path / "overrides.json"
+    path.write_text(json.dumps({"50961": {"ExtraBarcodes": [{
+        "SchemeIdString": "410200011100",
+        "Parsing": [
+            {"FieldId": "50961_BRCDE", "Start": 2},
+            {"FieldId": "50961_REFNO3", "Start": 14, "Length": 12},
+        ],
+    }]}}), encoding="utf-8")
+
+    assert apply_agency_scheme_overrides([agency], str(path)) == ["50961"]
+    lines = serialize_agency_scheme(agency)
+    assert len(lines) == 2
+    assert "<PrimaryBarcode:Barcode_50961><SchemeIdStart:2><SchemeIdString:099400016485800>" in lines[0]
+    assert "/50961_2>" in lines[1]
+    assert "<AllowInvokeList:0>" in lines[1]
+    assert "<PrimaryBarcode:Barcode_50961_2><SchemeIdStart:2><SchemeIdString:410200011100>" in lines[1]
+
+    base = SimpleNamespace(Prompt="Scan", AllowManualEntry=1, Required=0)
+    details, parsing = extra_barcode_objects(agency, base)
+    assert details == [
+        "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeDetails/Barcode_50961_2>><Contents:<Data:"
+        "<Prompt:Scan><AllowManualEntry:1><Required:0>"
+        "<ParsingRules:<ParsingDataId:50961_2_BC01><ParsingDataId:50961_2_BC02>>>>"
+    ]
+    assert parsing == [
+        "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeParsingData/50961_2_BC01>><Contents:<Data:<FieldId:50961_BRCDE><Start:2>>>",
+        "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeParsingData/50961_2_BC02>><Contents:<Data:<FieldId:50961_REFNO3><Start:14><Length:12>>>",
+    ]

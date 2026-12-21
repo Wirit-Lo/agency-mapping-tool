@@ -6,6 +6,8 @@ entirely when empty (never emitted blank). Output files are wrapped with
 """
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from typing import Iterable
 
 from app.models.raw import (
@@ -229,7 +231,53 @@ def serialize_agency_scheme(d: AgencyRawData) -> list[str]:
             f"<AllowInvokeList:{d.AllowInvokeList}>", "<AllowInvokeList:0>", 1
         ).replace(f"<SchemeIdString:{d.SchemeIdString}>", f"<SchemeIdString:{prefix}>", 1)
         lines.append(obj(f"{d.ObjectId}_{n}", extra_body))
+    # Extra barcode formats that need their own parsing positions: a hidden
+    # copy pointing at its own Barcode_<id>_N (see extra_barcode_objects).
+    for n, prefix, barcode_id in extra_barcode_ids(d):
+        extra_body = body.replace(
+            f"<AllowInvokeList:{d.AllowInvokeList}>", "<AllowInvokeList:0>", 1
+        ).replace(
+            f"<PrimaryBarcode:{d.PrimaryBarcode}><SchemeIdStart:{d.SchemeIdStart}>"
+            f"<SchemeIdString:{d.SchemeIdString}>",
+            f"<PrimaryBarcode:{barcode_id}><SchemeIdStart:{d.SchemeIdStart}>"
+            f"<SchemeIdString:{prefix}>",
+            1,
+        )
+        lines.append(obj(f"{d.ObjectId}_{n}", extra_body))
     return lines
+
+
+def extra_barcode_ids(d: AgencyRawData) -> list[tuple[int, str, str]]:
+    """(suffix number, prefix, barcode id) for each ExtraBarcodes entry,
+    numbered after the ExtraSchemeIdStrings copies."""
+    first = 2 + len(d.ExtraSchemeIdStrings)
+    return [
+        (n, e["SchemeIdString"], f"Barcode_{d.ObjectId}_{n}")
+        for n, e in enumerate(d.ExtraBarcodes, start=first)
+    ]
+
+
+def extra_barcode_objects(d: AgencyRawData, base_barcode) -> tuple[list[str], list[str]]:
+    """BarcodeDetails and BarcodeParsingData lines for d.ExtraBarcodes.
+    Prompt/AllowManualEntry/Required are copied from the service's own barcode."""
+    details, parsing = [], []
+    for (n, _prefix, barcode_id), entry in zip(extra_barcode_ids(d), d.ExtraBarcodes):
+        rules = []
+        for i, rule in enumerate(entry.get("Parsing", []), start=1):
+            pid = f"{d.ObjectId}_{n}_BC{i:02d}"
+            rules.append(pid)
+            parsing.append(serialize_barcode_parsing(SimpleNamespace(
+                Id=pid, FieldId=rule["FieldId"], Start=int(rule["Start"]),
+                Length=int(rule.get("Length", 0)),
+            )))
+        details.append(serialize_barcode_details(SimpleNamespace(
+            Id=barcode_id,
+            Prompt=getattr(base_barcode, "Prompt", "") or "Scan Barcode",
+            AllowManualEntry=getattr(base_barcode, "AllowManualEntry", 1),
+            Required=getattr(base_barcode, "Required", 0),
+            ParsingRules=rules, MaxLength=0,
+        )))
+    return details, parsing
 
 
 # ---------------------------------------------------------------------------

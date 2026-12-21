@@ -90,6 +90,12 @@ def serialize_all(agency_data, validation, dropdown_values, barcode_data) -> dic
         for pd in b.BCParsingRawData:
             bc_parsing.append(wo.serialize_barcode_parsing(pd))
         bc_details.append(wo.serialize_barcode_details(b))
+    barcodes_by_id = {b.Id: b for b in barcode_data}
+    for d in agency_data:
+        if d.ExtraBarcodes:
+            det, par = wo.extra_barcode_objects(d, barcodes_by_id.get(d.PrimaryBarcode))
+            bc_details.extend(det)
+            bc_parsing.extend(par)
 
     return {
         "RA_AgencyScheme.txt": wo.wrap_file("AgencyScheme", schemes),

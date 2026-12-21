@@ -37,5 +37,13 @@
   "52037": {
     "ExtraSchemeIdStrings": ["010753700001702"],
     "MenuScanAnyPrefix": true
+  },
+  "50961": {
+    "ExtraBarcodes": [
+      {"SchemeIdString": "410200011100", "Parsing": [
+        {"FieldId": "50961_BRCDE", "Start": 2},
+        {"FieldId": "50961_REFNO3", "Start": 14, "Length": 12}
+      ]}
+    ]
   }
 }

@@ -95,6 +95,11 @@ class AgencyRawData(BaseModel):
     # When true the visible scheme uses SecondaryBarcodes (menu-selected scan
     # accepts any prefix) and every prefix becomes a hidden <id>_1, <id>_2… copy.
     MenuScanAnyPrefix: bool = False
+    # Local exception: extra barcode formats with their own prefix AND their own
+    # parsing positions (e.g. the GHB Pay card for 50961). Each entry becomes a
+    # hidden <id>_N scheme with its own Barcode_<id>_N and parsing data.
+    # Entry: {"SchemeIdString": "...", "Parsing": [{"FieldId","Start","Length"}]}
+    ExtraBarcodes: list[dict] = Field(default_factory=list)
     # Local, version-controlled exception. When true the serializer emits a
     # full <service>_Actual copy in addition to the normal scheme object.
     EmitActualCopy: bool = False
