@@ -26,6 +26,14 @@
     "SchemeIdStart": 2,
     "SchemeIdString": "010756400001405"
   },
+  "50280": {
+    "SchemeIdStart": 2,
+    "SchemeIdString": "0105538010910011277"
+  },
+  "50419": {
+    "SchemeIdStart": 2,
+    "SchemeIdString": "0105538010910015"
+  },
   "52043": {
     "ExtraSchemeIdStrings": ["010753700001700"],
     "MenuScanAnyPrefix": true
