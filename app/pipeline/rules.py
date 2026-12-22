@@ -65,7 +65,7 @@ LOOKUP_FIELDS_TO_HIDE_IN_SUMMARY_SCREEN = [
 ]
 
 # Lookup Fields set as Mandatory
-FIELDS_TO_SET_AS_MANDATORY = ["50492_REFNO16", "52054_REFNO6_Lookup"]
+FIELDS_TO_SET_AS_MANDATORY = ["50492_REFNO16", "52054_REFNO6_Lookup", "52047_REFNO7_Lookup"]
 
 # Field MinLength overrides, applied after the barcode pass (which sets
 # MinLength to the barcode segment length). 50233_REFNO8: the Thai Life member
