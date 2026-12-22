@@ -188,6 +188,10 @@ def _set_mandatory_and_hide_lookups(agency_data) -> None:
         field = next((f for f in all_fields if f.ObjectId.lower() == object_id.lower()), None)
         if field is not None:
             field.MinLength = min_length
+    for object_id, max_length in rules.FIELD_MAX_LENGTH_OVERRIDES.items():
+        field = next((f for f in all_fields if f.ObjectId.lower() == object_id.lower()), None)
+        if field is not None:
+            field.MaxLength = max_length
     for object_id in rules.LOOKUP_FIELDS_TO_HIDE_IN_SUMMARY_SCREEN:
         field = next((f for f in all_fields if f.ObjectId.lower() == object_id.lower()), None)
         if field is not None:
@@ -204,6 +208,16 @@ def process_barcode(path: str, cfg_as: dict, cfg_bd: dict, cfg_bpd: dict,
         grid = _load_grid(path, sheet_index)
         _extract_barcode_by_sheet(grid, cfg_as, cfg_bd, cfg_bpd,
                                   master, agency_data, barcode_data, providers)
+    _apply_parsing_overrides(barcode_data)
     _set_non_mandatory_to_readonly(agency_data)
     _set_mandatory_and_hide_lookups(agency_data)
     return barcode_data
+
+
+def _apply_parsing_overrides(barcode_data) -> None:
+    """Fix primary barcode positions the sheet has wrong (rules.BARCODE_PARSING_OVERRIDES)."""
+    for barcode in barcode_data:
+        for rule in barcode.BCParsingRawData:
+            override = rules.BARCODE_PARSING_OVERRIDES.get(rule.Id)
+            if override is not None:
+                rule.Start, rule.Length = override

@@ -70,7 +70,24 @@ FIELDS_TO_SET_AS_MANDATORY = ["50492_REFNO16", "52054_REFNO6_Lookup", "52047_REF
 # Field MinLength overrides, applied after the barcode pass (which sets
 # MinLength to the barcode segment length). 50233_REFNO8: the Thai Life member
 # card has Ref2 = 9999 (4 digits), keyed in by hand at the counter.
-FIELD_MIN_LENGTH_OVERRIDES = {"50233_REFNO8": 4}
+FIELD_MIN_LENGTH_OVERRIDES = {
+    "50233_REFNO8": 4,
+    # 52053 3BB: real bills have Ref1 9 / Ref2 10 digits, the sheet says 10 / 14.
+    "52053_REFNO3": 9,
+    "52053_REFNO4": 10,
+}
+
+# Field MaxLength overrides, applied with FIELD_MIN_LENGTH_OVERRIDES.
+FIELD_MAX_LENGTH_OVERRIDES = {"52053_REFNO3": 10, "52053_REFNO4": 14}
+
+# Primary barcode parsing overrides: parsing id -> (Start, Length; 0 = to end).
+# 52053 prefix 010755000014900: real bill |<15><Ref1 9><Ref2 10><amount>.
+# The 10/14 sheet format goes to prefix 010555005639800 (ExtraBarcodes).
+BARCODE_PARSING_OVERRIDES = {
+    "52053_BC02": (17, 9),
+    "52053_BC03": (26, 10),
+    "52053_BC04": (36, 0),
+}
 
 
 class TransactionTypes:

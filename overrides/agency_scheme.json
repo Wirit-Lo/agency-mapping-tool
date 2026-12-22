@@ -26,14 +26,6 @@
     "SchemeIdStart": 2,
     "SchemeIdString": "010756400001405"
   },
-  "50280": {
-    "SchemeIdStart": 2,
-    "SchemeIdString": "0105538010910011277"
-  },
-  "50419": {
-    "SchemeIdStart": 2,
-    "SchemeIdString": "0105538010910015"
-  },
   "52043": {
     "ExtraSchemeIdStrings": ["010753700001700"],
     "MenuScanAnyPrefix": true
@@ -51,6 +43,16 @@
       {"SchemeIdString": "410200011100", "Parsing": [
         {"FieldId": "50961_BRCDE", "Start": 2},
         {"FieldId": "50961_REFNO3", "Start": 14, "Length": 12}
+      ]}
+    ]
+  },
+  "52053": {
+    "ExtraBarcodes": [
+      {"SchemeIdString": "010555005639800", "Parsing": [
+        {"FieldId": "52053_BRCDE", "Start": 2},
+        {"FieldId": "52053_REFNO3", "Start": 17, "Length": 10},
+        {"FieldId": "52053_REFNO4", "Start": 27, "Length": 14},
+        {"FieldId": "52053_AMT", "Start": 41}
       ]}
     ]
   }
