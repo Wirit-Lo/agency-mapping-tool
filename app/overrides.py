@@ -11,6 +11,40 @@ _DEFAULT_PATH = os.path.join(
     "agency_scheme.json",
 )
 
+_STATIC_OBJECTS_PATH = os.path.join(os.path.dirname(_DEFAULT_PATH), "static_objects.json")
+_END_MARKER = "#ReplaceWebObjectsEnd"
+
+
+def _object_path(line: str) -> str:
+    return line.split(">>", 1)[0]
+
+
+def apply_static_objects(outputs: dict[str, str], path: str = _STATIC_OBJECTS_PATH) -> list[str]:
+    """Add fixed WebObject lines for Open services that have no data in the
+    source Excel (keyed by service id, then output file name). A line whose
+    <Path:...> the generated file already has is skipped, so once the service
+    is back in the Excel the generated version wins. Returns the ids applied."""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        static = json.load(fh)
+    applied: list[str] = []
+    for service_id, files in static.items():
+        added = False
+        for file_name, lines in files.items():
+            if file_name.startswith("_") or file_name not in outputs:
+                continue
+            content = outputs[file_name]
+            existing = {_object_path(l) for l in content.split("\n") if l.startswith("<Object:")}
+            new = [l for l in lines if _object_path(l) not in existing]
+            if new:
+                head, _, _ = content.rpartition(_END_MARKER)
+                outputs[file_name] = head + "\n".join(new) + "\n" + _END_MARKER
+                added = True
+        if added:
+            applied.append(service_id)
+    return applied
+
 _ALLOWED_FIELDS = {
     "WorkflowId",
     "PrimaryBarcode",

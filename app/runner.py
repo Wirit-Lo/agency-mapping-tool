@@ -14,7 +14,7 @@ from app.pipeline import enrich
 from app.pipeline import barcode as barcode_mod
 from app.sheets import loaders
 from app.serialize import webobjects as wo
-from app.overrides import apply_agency_scheme_overrides
+from app.overrides import apply_agency_scheme_overrides, apply_static_objects
 
 
 def load_config(path: str) -> dict:
@@ -130,6 +130,8 @@ def generate(source_dir: str, config_path: str, out_dir: Optional[str] = None,
     if apply_overrides:
         apply_agency_scheme_overrides(agency_data)
     outputs = serialize_all(agency_data, validation, dropdown_values, barcode_data)
+    if apply_overrides:
+        apply_static_objects(outputs)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
         for name, content in outputs.items():

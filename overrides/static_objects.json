@@ -1,0 +1,35 @@
+{
+  "50672": {
+    "_note": "ค่างวดรถ ธ.ไทยพาณิชย์: Open ใน StatSUM แต่ไม่มีข้อมูลใน Excel ต้นทาง ใช้ค่าเดิมก่อน refdata commit 73899774, ทดสอบ UAT ผ่าน 2026-12-24",
+    "RA_AgencyScheme.txt": [
+      "<Object:<Path:/Configurations/EGA/EGAAgency/AgencyScheme/50672>><Contents:<Data:<SchemeName:50672><SchemeDescription:ค่างวดรถ ภาษี ประกัน พรบ. ธ.ไทยพาณิชย์><AccountCode:50672><AllowInvokeList:1><PrimaryBarcode:Barcode_50672><SchemeIdStart:2><SchemeIdString:010753600010202><AgencyData:<FieldId:50672_AgentCode><FieldId:50672_Agent><FieldId:50672_Agency><FieldId:50672_Category><FieldId:50672_BRCDE><FieldId:50672_REFNO5><FieldId:50672_REFNO3><FieldId:50672_REFNO4><FieldId:50672_AMT>><Postings:<Posting:Post_50672><Posting:Post_50672_Fee>><ExtractId:AgencyPayment><AllowInvokeButton:1><TxnType:AgencySaleOffline><DerivedData:<Variables:50672_Total><Variables:50672_Fee>><Tags:<Tag:Loan>><StartDate:2015-07-01>>>"
+    ],
+    "RA_AgencyBarcodeDetails.txt": [
+      "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeDetails/Barcode_50672>><Contents:<Data:<Prompt:Scan Barcode><AllowManualEntry:1><Required:1><ParsingRules:<ParsingDataId:50672_BC01><ParsingDataId:50672_BC02><ParsingDataId:50672_BC03>>>>"
+    ],
+    "RA_AgencyBarcodeParsingData.txt": [
+      "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeParsingData/50672_BC01>><Contents:<Data:<FieldId:50672_BRCDE><Start:2>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeParsingData/50672_BC02>><Contents:<Data:<FieldId:50672_REFNO3><Start:17><Length:11>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/BarcodeParsingData/50672_BC03>><Contents:<Data:<FieldId:50672_REFNO4><Start:28><Length:2>>>"
+    ],
+    "RA_AgencyFieldData.txt": [
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_AgentCode>><Contents:<Data:<AttributeName:AgentCode><FieldType:Alphanumeric><Caption:><AllowChange:0><Mandatory:0><SummaryScreen:0><ReceiptName:><Hidden:1><DisplayOrder:999><InitialValue:216>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_Agent>><Contents:<Data:<AttributeName:Agent><FieldType:Alphanumeric><Caption:216><AllowChange:0><Mandatory:0><SummaryScreen:0><ReceiptName:216><Hidden:1><DisplayOrder:999><InitialValue:ธ.ไทยพาณิชย์ จำกัด(มหาชน)>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_Agency>><Contents:<Data:<AttributeName:Agency><FieldType:Alphanumeric><Caption:50672><AllowChange:0><Mandatory:0><SummaryScreen:0><ReceiptName:50672><Hidden:1><DisplayOrder:999><InitialValue:ค่างวดรถ ภาษี ประกัน พรบ. ธ.ไทยพาณิชย์>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_Category>><Contents:<Data:<AttributeName:Category><FieldType:Alphanumeric><Caption:><AllowChange:0><Mandatory:0><SummaryScreen:0><ReceiptName:><Hidden:1><DisplayOrder:999><InitialValue:Loan>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_BRCDE>><Contents:<Data:<AttributeName:BRCDE><FieldType:Alphanumeric><Caption:รหัสบาร์โค้ด><AllowChange:0><Mandatory:0><SummaryScreen:1><ReceiptName:รหัสบาร์โค้ด><Hidden:0><DisplayOrder:101><ExtraCharacters:@.-'/&{space}>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_REFNO5>><Contents:<Data:<AttributeName:REFNO5><FieldType:Alphanumeric><Caption:ชื่อ-นามสกุล><AllowChange:1><Mandatory:1><SummaryScreen:1><ReceiptName:ชื่อ-นามสกุล><Hidden:0><DisplayOrder:102><ExtraCharacters:@.-'/&{space}>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_REFNO3>><Contents:<Data:<AttributeName:AcctNo><FieldType:Alphanumeric><Caption:เลขที่สัญญา><AllowChange:0><Mandatory:1><SummaryScreen:1><ReceiptName:เลขที่สัญญา><Hidden:0><DisplayOrder:103><MinLength:11><MaxLength:11><ExtraCharacters:@.-'/&{space}>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_REFNO4>><Contents:<Data:<AttributeName:REFNO4><FieldType:Alphanumeric><Caption:เลขที่อ้างอิง><AllowChange:0><Mandatory:1><SummaryScreen:1><ReceiptName:เลขที่อ้างอิง><Hidden:0><DisplayOrder:104><MinLength:2><MaxLength:2><ExtraCharacters:@.-'/&{space}>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/FieldData/50672_AMT>><Contents:<Data:<AttributeName:Amount><FieldType:Currency><Caption:จำนวนเงินที่ต้องชำระ><AllowChange:1><Mandatory:1><SummaryScreen:1><ReceiptName:จำนวนเงินที่ต้องชำระ><Hidden:0><DisplayOrder:105><MinValue:100><MaxValue:5000000><FieldEmptyWhenEditing:1>>>"
+    ],
+    "RA_AgencyDerivedData.txt": [
+      "<Object:<Path:/Configurations/EGA/EGAAgency/DerivedData/50672_Total>><Contents:<Data:<Attibute:Total><SummaryScreen:1><IncludeInTxn:1><Caption:THP_Agency_TotalDue_Caption><Formula:Fee+Amount>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/DerivedData/50672_Fee>><Contents:<Data:<Attibute:Fee><SummaryScreen:1><IncludeInTxn:1><Caption:THP_Agency_Fee_Caption><FixedAmount:1500><ReceiptName:THP_Agency_Fee_Caption>>>"
+    ],
+    "RA_AgencyPostingData.txt": [
+      "<Object:<Path:/Configurations/EGA/EGAAgency/PostingData/Post_50672>><Contents:<Data:<Account:50672><ReceiptItems:<ReceiptItem:Agent><ReceiptItem:Agency><ReceiptItem:REFNO5><ReceiptItem:AcctNo><ReceiptItem:REFNO4>><Sense:Credit><Attribute:Amount>>>",
+      "<Object:<Path:/Configurations/EGA/EGAAgency/PostingData/Post_50672_Fee>><Contents:<Data:<Account:BSFEE><ReceiptItems:><Sense:Credit><Attribute:Fee>>>"
+    ]
+  }
+}
